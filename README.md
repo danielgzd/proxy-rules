@@ -50,7 +50,7 @@
 <!-- STATS:START -->
 | 配置 | 策略组 | 路由规则 | 远程规则集 | 收录规则 | 过滤关键词 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Clash Verge Rev | 9 | 13 | 12 | 352,930 | 58 |
+| Clash Verge Rev | 9 | 13 | 12 | 352,940 | 58 |
 | OpenClash | 18 | 38 | 0 | 0 | 33 |
 
 <details>
@@ -62,16 +62,16 @@
 | `private` | domain | 132 |
 | `reject` | domain | 208,460 |
 | `direct` | domain | 110,165 |
-| `proxy` | domain | 27,293 |
+| `proxy` | domain | 27,299 |
 | `lancidr` | ipcidr | 28 |
 | `cncidr` | ipcidr | 5,402 |
 | `telegramcidr` | ipcidr | 12 |
 | `ai-cn` | domain | 133 |
-| `ai` | domain | 223 |
+| `ai` | domain | 227 |
 | `global-media` | classical | 953 |
 | `github` | classical | 31 |
 
-统计更新时间：2026-12-04 04:27:17 UTC
+统计更新时间：2026-12-05 12:07:27 UTC
 </details>
 <!-- STATS:END -->
 
