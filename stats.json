@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-09T16:55:10.877Z",
+  "updatedAt": "2026-12-10T18:25:31.895Z",
   "groups": 9,
   "routingRules": 13,
   "providers": 12,
-  "remoteRules": 354464,
+  "remoteRules": 354847,
   "filterKeywords": 58,
   "providerStats": {
     "applications": {
@@ -17,7 +17,7 @@
       "source": "cdn.jsdelivr.net"
     },
     "reject": {
-      "rules": 211341,
+      "rules": 211725,
       "behavior": "domain",
       "source": "cdn.jsdelivr.net"
     },
@@ -27,7 +27,7 @@
       "source": "cdn.jsdelivr.net"
     },
     "proxy": {
-      "rules": 27305,
+      "rules": 27304,
       "behavior": "domain",
       "source": "cdn.jsdelivr.net"
     },
@@ -47,12 +47,12 @@
       "source": "cdn.jsdelivr.net"
     },
     "ai-cn": {
-      "rules": 133,
+      "rules": 131,
       "behavior": "domain",
       "source": "raw.githubusercontent.com"
     },
     "ai": {
-      "rules": 227,
+      "rules": 229,
       "behavior": "domain",
       "source": "raw.githubusercontent.com"
     },
@@ -72,7 +72,7 @@
       "groups": 9,
       "routingRules": 13,
       "providers": 12,
-      "remoteRules": 354464,
+      "remoteRules": 354847,
       "filterKeywords": 58
     },
     "openClash": {
