@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-17T09:58:47.557Z",
+  "updatedAt": "2026-12-18T09:45:30.248Z",
   "groups": 9,
   "routingRules": 13,
   "providers": 12,
-  "remoteRules": 358753,
+  "remoteRules": 358797,
   "filterKeywords": 58,
   "providerStats": {
     "applications": {
@@ -17,17 +17,17 @@
       "source": "cdn.jsdelivr.net"
     },
     "reject": {
-      "rules": 215720,
+      "rules": 216115,
       "behavior": "domain",
       "source": "cdn.jsdelivr.net"
     },
     "direct": {
-      "rules": 108652,
+      "rules": 108322,
       "behavior": "domain",
       "source": "cdn.jsdelivr.net"
     },
     "proxy": {
-      "rules": 27322,
+      "rules": 27305,
       "behavior": "domain",
       "source": "cdn.jsdelivr.net"
     },
@@ -37,7 +37,7 @@
       "source": "cdn.jsdelivr.net"
     },
     "cncidr": {
-      "rules": 5431,
+      "rules": 5427,
       "behavior": "ipcidr",
       "source": "cdn.jsdelivr.net"
     },
@@ -72,7 +72,7 @@
       "groups": 9,
       "routingRules": 13,
       "providers": 12,
-      "remoteRules": 358753,
+      "remoteRules": 358797,
       "filterKeywords": 58
     },
     "openClash": {
