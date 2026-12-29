@@ -26,3 +26,9 @@
 - `云与软件`：Google、Microsoft 等软件服务。
 - `自动选择`、`兜底后备`：自动择优和故障兜底。
 - `香港节点`、`台湾节点`、`日本节点`、`新加坡节点`、`美国节点`、`冷门节点`、`全部节点`：节点池。
+
+## 自建插件
+
+- `Plugins/ByteDance_AllInOne_RemoveAds.lpx`：字节系四合一去广告（红果短剧 + 番茄小说 + 汽水音乐 + 抖音直连共存），替换单独的红果/番茄/汽水插件。
+  - Raw：`https://raw.githubusercontent.com/danielgzd/proxy-rules/main/Loon/Plugins/ByteDance_AllInOne_RemoveAds.lpx`
+  - 注意：启用后请禁用原有的 `hgdj.lpx`、`DragonRead_remove_ads.lpx` 与 `SodaMusic_remove_ads.lpx` 避免规则冲突。

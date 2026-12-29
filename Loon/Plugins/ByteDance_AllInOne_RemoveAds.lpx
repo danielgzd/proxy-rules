@@ -1,0 +1,99 @@
+#!name = 字节系四合一去广告（红果+番茄+汽水+抖音）
+#!desc = 融合红果短剧、番茄小说、汽水音乐去广告并保障抖音正常直连：精确放行抖音必需的 5 个 zijieapi.com 子域名及国内核心域名（避免 TikTok 订阅劫持与番茄插件误伤）；保留红果/穿山甲/tnc*.snssdk.com 及多余 zijieapi.com 拦截、番茄专属 fqnovel.com 拦截、汽水音乐重写与去视频流脚本。
+#!author = Custom (Merged from Kelee & Tartarus2014)
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(998)
+#!homepage = https://github.com/danielgzd/proxy-rules/blob/main/Loon/Plugins/ByteDance_AllInOne_RemoveAds.lpx
+#!tag = 去广告
+#!date = 2026-12-29
+
+[Rule]
+# 1) 抖音必需的 zijieapi.com 白名单（实抓验证，Aweme 41.7.0）
+DOMAIN,polaris.zijieapi.com,DIRECT
+DOMAIN,gecko.zijieapi.com,DIRECT
+DOMAIN,keyhub.zijieapi.com,DIRECT
+DOMAIN,tnc0-aliec2.zijieapi.com,DIRECT
+DOMAIN,verify.zijieapi.com,DIRECT
+
+# 2) 红果短剧核心广告与调度拦截（替代 hgdj.lpx 中误伤抖音的粗暴规则）
+DOMAIN-SUFFIX,zijieapi.com,REJECT
+AND,((DOMAIN-KEYWORD,tnc),(DOMAIN-SUFFIX,snssdk.com)),REJECT
+DOMAIN-SUFFIX,hongguoapp.com,REJECT
+DOMAIN-SUFFIX,hongguosdk.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,ad.pangle.cn,REJECT
+DOMAIN-SUFFIX,ad.pangolin.cn,REJECT
+DOMAIN-KEYWORD,ad-union-sdk,REJECT
+DOMAIN-KEYWORD,be-pack,REJECT
+DOMAIN-KEYWORD,hongguo.ad,REJECT
+
+# 3) 字节纯广告上报域名拦截（排在 snssdk.com DIRECT 上方）
+DOMAIN-SUFFIX,bds.snssdk.com,REJECT
+DOMAIN,extlog.snssdk.com,REJECT
+DOMAIN,mcs.snssdk.com,REJECT
+
+# 4) 番茄小说专属广告与上报拦截（已剔除误伤抖音的共用域名）
+DOMAIN,zlink.ugsdk.cn,REJECT
+DOMAIN,mon.toutiaocloud.net,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
+DOMAIN,p3-developer.bytemaimg.com,REJECT
+DOMAIN,log3-applog.fqnovel.com,REJECT
+DOMAIN,log5-applog.fqnovel.com,REJECT
+DOMAIN,mon11-misc-lq.fqnovel.com,REJECT
+DOMAIN,mon11-misc.fqnovel.com,REJECT
+DOMAIN,mon3-misc.fqnovel.com,REJECT
+DOMAIN,rtlog3-applog.fqnovel.com,REJECT
+DOMAIN,rtlog5-applog.fqnovel.com,REJECT
+
+# 5) 国内抖音/字节核心直连（防止被 TikTok 订阅拉去代理）
+DOMAIN-SUFFIX,snssdk.com,DIRECT
+DOMAIN-SUFFIX,douyin.com,DIRECT
+DOMAIN-SUFFIX,douyinpic.com,DIRECT
+DOMAIN-SUFFIX,douyincdn.com,DIRECT
+DOMAIN-SUFFIX,douyinvod.com,DIRECT
+DOMAIN-SUFFIX,bytegecko.com,DIRECT
+DOMAIN-SUFFIX,iesdouyin.com,DIRECT
+DOMAIN-SUFFIX,amemv.com,DIRECT
+
+[Rewrite]
+# 汽水音乐去广告重写（来源：可莉 SodaMusic_remove_ads.lpx）
+response if ${url} ~= /^https:\/\/tnc\d-(bjlgy|ali[a-z]{2})\d?\.zijieapi\.com\/get_domains\/v\d\/\?/i then response.json.replace(["data.opaque_data_enabled", "data.ttnet_http_dns_enabled", "data.ttnet_quic_enabled", "data.ttnet_tt_http_dns"], [0, 0, 0, 0])
+
+response if ${url} ~= /^https:\/\/tnc\d-(bjlgy|ali[a-z]{2})\d?\.zijieapi\.com\/get_domains\/v\d\/\?/i then response.json.jq(".data.ttnet_dispatch_actions |= map(select(.action != \"dispatch\" and .action != \"tc\"))")
+
+request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/commerce\/upsells_config\?/i then reject_dict(200)
+
+request if ${url} ~= /^https:\/\/(api|api5-lq)\.qishui\.com\/luna\/ads\//i then reject_dict(200)
+request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/ads\//i then reject_dict(200)
+
+request if ${url} ~= /^https:\/\/webcast-open\.douyin\.com\/webcast\/openapi\/feed\/\?/i then reject_dict(200)
+
+request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/treasure\/entrance\/config\?/i then reject_dict(200)
+
+response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/me\?/i then response.json.delete("reward_ad_banner")
+
+request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/activities\?/i then reject_dict(200)
+
+response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/feed\/song-tab\?/i then response.json.jq("del(.items[] | select(.type == \"video_track_mix\"))")
+
+response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/card\?/i then response.json.delete("preview_guide")
+
+response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/card\?/i then response.json.jq("del(.card_items[] | select(has(\"priority_display\")))")
+
+request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/media_ads\?/i then reject_dict(200)
+
+response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/more-panel\?/i then response.json.jq(".blocks |= map(select(.type != \"related_video\"))")
+
+request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/commerce\/upsells\?/i then reject_dict(200)
+
+request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/commerce\/v2\/commerce_info\?/i then reject_dict(200)
+
+request if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/listen-video\/reminder\?/i then reject_dict(200)
+
+[Script]
+# 汽水音乐移除播放页面视频流（脚本来源：可莉 SodaMusic_remove_ads.js，已镜像至本仓库）
+response if ${url} ~= /^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/me\/recently-played-media\?/i then script("https://raw.githubusercontent.com/danielgzd/proxy-rules/main/Loon/Scripts/SodaMusic_remove_ads.js") with tag="移除播放页面视频流", requires_body=true
+
+[MitM]
+hostname = webcast-open.douyin.com, beta-luna.douyin.com, api.qishui.com, api5-lq.qishui.com, tnc*-*.zijieapi.com
